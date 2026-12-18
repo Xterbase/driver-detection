@@ -1,0 +1,11 @@
+# 자동 라벨링 (Roboflow 서버리스 추론)
+inference-sdk
+pillow
+
+# 합성 IR 변환
+opencv-python
+numpy
+
+# 학습·영상 추론
+ultralytics
+torch

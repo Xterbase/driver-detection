@@ -1,0 +1,84 @@
+# ============================================================
+# driver-detection — .gitignore 초안 (Public 공개 예정)
+# 원칙: 코드·설정만 올리고, 운전자 얼굴/차량이 담긴 데이터·영상,
+#       모델 가중치, 발표자료, 내부 메모는 올리지 않는다.
+# ============================================================
+
+# --- 데이터셋 (운전자 이미지·라벨, 공개 데이터 포함) ---
+driver_imgs/
+data/
+datasets/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+
+# 라벨 파일: 데이터 폴더 밖의 라벨도 실수로 올라가지 않게 막는다.
+# 예시용 라벨을 꼭 올려야 하면 내용을 확인한 뒤 !examples/sample.json 처럼 개별 허용.
+*.json
+
+# --- 원본 주행영상 / 추론 결과 영상 ---
+주행영상/
+결과_주행영상/
+test_video/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+
+# --- 압축 파일 / 대용량 원본 ---
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+YawDD.rar
+test_video.zip
+
+# --- 모델 가중치 / 학습 산출물 ---
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.mlmodel
+runs/
+weights/
+wandb/
+
+# --- 발표자료 / 내부 문서 ---
+poster/
+Claude outputs/
+*.pptx
+*.pdf
+CLAUDE.md
+
+# --- 비밀값 / 환경설정 ---
+.env
+.env.*
+*.key
+secrets.*
+
+# --- 파이썬 캐시 / 가상환경 ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# --- 백업 / 임시 파일 ---
+*.bak
+*.bak_*
+*.tmp
+*.swp
+backup/
+backups/
+
+# --- OS 파일 ---
+.DS_Store
+._*
+Thumbs.db
