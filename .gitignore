@@ -14,6 +14,9 @@ datasets/
 *.bmp
 *.webp
 
+# README용 성능 차트는 예외로 포함 (docs/images/ 안의 PNG만 허용)
+!docs/images/*.png
+
 # 라벨 파일: 데이터 폴더 밖의 라벨도 실수로 올라가지 않게 막는다.
 # 예시용 라벨을 꼭 올려야 하면 내용을 확인한 뒤 !examples/sample.json 처럼 개별 허용.
 *.json

@@ -8,6 +8,14 @@
 - **객체탐지(Detect, 현재 진행)**: 바운딩박스로 `Seatbelt`(착용) / `NoSeatbelt`(미착용) 2개 클래스를 탐지합니다.
 - **세그멘테이션(Segment, 보류)**: 폴리곤으로 `seat-belt` 1개 클래스를 분할합니다.
 
+**주요 성과**
+
+- 객체탐지 YOLO11n (2클래스, 2,357장): mAP50 **0.690**, mAP50-95 **0.569**
+- 세그멘테이션 YOLO11n-seg (511장): 라벨 병합으로 mask mAP@0.5 0.724 → 0.870 (+0.146), 최종 **0.890**
+- 실차 NIR 주행영상 32개(3,205프레임) 추론에서 약 80.1% 프레임에 박스 출력
+
+![세그멘테이션 버전별 mask mAP@0.5 비교와 학습 곡선](docs/images/seg_version_comparison.png)
+
 ---
 
 ## 1. 배경
@@ -96,6 +104,9 @@ driver-detection/
 - 주: 학습 데이터는 2,357장(라벨 JSON 기준)이며, 현재 원본 폴더에서 실제로 열리는 이미지는 2,353장입니다.
 - 클래스별 결과(포스터 기록, 검증 462장): Seatbelt AP50 0.935, NoSeatbelt AP50 0.445. NoSeatbelt는 검증 박스가 5개뿐이라 성능을 판단하기 어렵습니다.
 
+![YOLO11n-detect v1 학습 곡선](docs/images/detect_training_curve.png)
+
+
 ### 5.2 주행영상 추론 — 실차 NIR 영상 32개
 
 | 항목 | 값 |
@@ -104,6 +115,10 @@ driver-detection/
 | 박스가 출력된 프레임 비율 | 약 80.1% |
 
 실차 NIR 주행영상 32개(3,205프레임) 추론에서 약 80.1% 프레임에 박스가 출력되었습니다. 정답 라벨이 없는 영상이므로 정확도가 아닌 박스 출력 비율입니다.
+
+![YOLO11n-detect 주행영상 추론 결과 예시](docs/images/inference_bbox_sample.png)
+
+YOLO11n-detect v1이 실차 주행영상에서 안전벨트를 검출한 예시입니다(Seatbelt 0.75). 개인정보 보호를 위해 운전자 얼굴과 창밖 영역을 블러 처리했습니다.
 
 ### 5.3 세그멘테이션 — YOLO11n-seg (보류)
 
@@ -118,6 +133,8 @@ driver-detection/
 
 - 출처: 각 런의 `results.csv` (mask mAP@0.5가 가장 높은 epoch 기준).
 - 라벨 기준: 3점식 벨트의 가슴 띠와 골반 부분을 폴리곤 1개로 봅니다. 현재 511장의 폴리곤은 641개입니다.
+![세그멘테이션 버전별 mask mAP@0.5 비교와 학습 곡선](docs/images/seg_version_comparison.png)
+
 - v5는 데이터를 915장으로 늘렸지만 v4보다 낮았습니다. 원인 후보로 검증셋 난이도 변화와 RGB/합성 IR 쌍의 train/val 누수가 기록되어 있으나, 아직 확정되지 않았습니다.
 
 ### 5.4 결과 해석 시 주의
